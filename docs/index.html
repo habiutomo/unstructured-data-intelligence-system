@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UDIS - Unstructured Data Intelligence System</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', system-ui, sans-serif; background: #0a0a0a; color: #e0e0e0; }
+        .hero { text-align: center; padding: 80px 20px 60px; background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%); }
+        .hero h1 { font-size: 2.8rem; background: linear-gradient(90deg, #00d2ff, #7b2ff7); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 16px; }
+        .hero p { font-size: 1.1rem; color: #999; max-width: 600px; margin: 0 auto; }
+        .badge { display: inline-block; padding: 4px 12px; border-radius: 12px; font-size: 0.8rem; margin-top: 20px; background: rgba(123,47,247,0.15); color: #7b2ff7; border: 1px solid rgba(123,47,247,0.3); }
+        .container { max-width: 1100px; margin: 0 auto; padding: 40px 20px; }
+        .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; margin: 40px 0; }
+        .card { background: #141414; border: 1px solid #222; border-radius: 12px; padding: 28px; transition: border-color 0.3s; }
+        .card:hover { border-color: #7b2ff7; }
+        .card h3 { color: #fff; margin-bottom: 10px; font-size: 1.1rem; }
+        .card p { color: #888; font-size: 0.9rem; line-height: 1.6; }
+        .card .icon { font-size: 1.6rem; margin-bottom: 12px; }
+        h2 { font-size: 1.8rem; color: #fff; margin-bottom: 24px; text-align: center; }
+        .arch { background: #141414; border: 1px solid #222; border-radius: 12px; padding: 32px; margin: 40px 0; }
+        .arch pre { color: #7b2ff7; font-family: 'Fira Code', monospace; font-size: 0.85rem; line-height: 1.8; overflow-x: auto; }
+        .endpoints { width: 100%; border-collapse: collapse; margin: 40px 0; }
+        .endpoints th, .endpoints td { text-align: left; padding: 12px 16px; border-bottom: 1px solid #222; }
+        .endpoints th { color: #7b2ff7; font-size: 0.85rem; text-transform: uppercase; }
+        .endpoints td { color: #ccc; font-size: 0.9rem; }
+        .method { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: 600; }
+        .get { background: rgba(0,210,255,0.1); color: #00d2ff; }
+        .post { background: rgba(0,200,83,0.1); color: #00c853; }
+        .delete { background: rgba(255,82,82,0.1); color: #ff5252; }
+        .code-block { background: #0d0d0d; border: 1px solid #222; border-radius: 8px; padding: 20px; margin: 16px 0; overflow-x: auto; }
+        .code-block code { color: #e0e0e0; font-family: 'Fira Code', monospace; font-size: 0.85rem; }
+        .code-block .comment { color: #555; }
+        .code-block .keyword { color: #7b2ff7; }
+        .code-block .string { color: #00c853; }
+        .cta { text-align: center; padding: 60px 20px; }
+        .btn { display: inline-block; padding: 12px 32px; border-radius: 8px; text-decoration: none; font-weight: 600; margin: 8px; transition: all 0.3s; }
+        .btn-primary { background: linear-gradient(135deg, #7b2ff7, #00d2ff); color: #fff; }
+        .btn-primary:hover { opacity: 0.9; transform: translateY(-2px); }
+        .btn-secondary { background: transparent; color: #7b2ff7; border: 1px solid #7b2ff7; }
+        .btn-secondary:hover { background: rgba(123,47,247,0.1); }
+        footer { text-align: center; padding: 40px; color: #555; font-size: 0.85rem; border-top: 1px solid #1a1a1a; }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <h1>UDIS</h1>
+        <p>Unstructured Data Intelligence System &mdash; Sistem inteligensi data tidak terstruktur multi-modal dengan integrasi LLM lokal</p>
+        <span class="badge">v1.0 &middot; MIT License</span>
+    </div>
+
+    <div class="container">
+        <h2>Fitur Utama</h2>
+        <div class="features">
+            <div class="card">
+                <div class="icon">&#128196;</div>
+                <h3>Multi-Modal Processing</h3>
+                <p>Process teks, dokumen (PDF, DOCX, PPTX, XLSX), gambar (OCR), audio (speech-to-text), dan video dalam satu pipeline.</p>
+            </div>
+            <div class="card">
+                <div class="icon">&#129504;</div>
+                <h3>NLP Analysis</h3>
+                <p>Sentiment analysis, keyword extraction, dan named entity recognition menggunakan model NLP terkini.</p>
+            </div>
+            <div class="card">
+                <div class="icon">&#128194;</div>
+                <h3>Document Classification</h3>
+                <p>Klasifikasi dokumen otomatis berdasarkan konten menggunakan machine learning.</p>
+            </div>
+            <div class="card">
+                <div class="icon">&#128269;</div>
+                <h3>Semantic Search</h3>
+                <p>Pencarian berdasarkan makna dengan vector embeddings &mdash; bukan hanya keyword matching.</p>
+            </div>
+            <div class="card">
+                <div class="icon">&#129302;</div>
+                <h3>Local LLM Integration</h3>
+                <p>Menggunakan Ollama untuk analisis lanjutan tanpa bergantung pada cloud API.</p>
+            </div>
+            <div class="card">
+                <div class="icon">&#128268;</div>
+                <h3>REST API & CLI</h3>
+                <p>FastAPI dengan endpoint lengkap dan command-line interface untuk penggunaan langsung.</p>
+            </div>
+        </div>
+
+        <h2>Arsitektur</h2>
+        <div class="arch">
+            <pre>
+udis/
+├── core/           # Config, models, utilities
+├── processors/     # Text, document, image, audio, video processors
+├── llm/           # Local LLM integration (Ollama)
+├── search/        # Semantic search &amp; vector store
+├── api/           # FastAPI REST API
+└── cli/           # Command-line interface</pre>
+        </div>
+
+        <h2>Quick Start</h2>
+        <div class="code-block">
+            <code>
+<span class="comment"># Clone &amp; install</span><br>
+<span class="keyword">git clone</span> https://github.com/habiutomo/unstructured-data-intelligence-system.git<br>
+<span class="keyword">cd</span> unstructured-data-intelligence-system<br>
+<span class="keyword">pip install</span> -e <span class="string">".[dev]"</span><br><br>
+<span class="comment"># Start API server</span><br>
+<span class="keyword">python</span> -m udis.api.main<br><br>
+<span class="comment"># Or use Docker</span><br>
+<span class="keyword">docker-compose</span> up -d
+            </code>
+        </div>
+
+        <h2>API Endpoints</h2>
+        <table class="endpoints">
+            <thead>
+                <tr><th>Method</th><th>Endpoint</th><th>Deskripsi</th></tr>
+            </thead>
+            <tbody>
+                <tr><td><span class="method get">GET</span></td><td><code>/</code></td><td>Health check</td></tr>
+                <tr><td><span class="method post">POST</span></td><td><code>/process/file</code></td><td>Process uploaded file</td></tr>
+                <tr><td><span class="method post">POST</span></td><td><code>/process/text</code></td><td>Process raw text</td></tr>
+                <tr><td><span class="method post">POST</span></td><td><code>/process/batch</code></td><td>Batch process files</td></tr>
+                <tr><td><span class="method post">POST</span></td><td><code>/search</code></td><td>Semantic search</td></tr>
+                <tr><td><span class="method get">GET</span></td><td><code>/search/simple</code></td><td>Simple search</td></tr>
+                <tr><td><span class="method delete">DELETE</span></td><td><code>/documents/{id}</code></td><td>Delete document</td></tr>
+                <tr><td><span class="method post">POST</span></td><td><code>/llm/generate</code></td><td>LLM text generation</td></tr>
+                <tr><td><span class="method post">POST</span></td><td><code>/llm/summarize</code></td><td>Text summarization</td></tr>
+                <tr><td><span class="method post">POST</span></td><td><code>/llm/chat</code></td><td>LLM chat</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="cta">
+        <a href="https://github.com/habiutomo/unstructured-data-intelligence-system" class="btn btn-primary">View on GitHub</a>
+        <a href="https://github.com/habiutomo/unstructured-data-intelligence-system#instalasi" class="btn btn-secondary">Documentation</a>
+    </div>
+
+    <footer>
+        <p>Unstructured Data Intelligence System &copy; 2026 &middot; MIT License</p>
+    </footer>
+</body>
+</html>
