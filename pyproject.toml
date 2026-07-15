@@ -1,0 +1,76 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["udis"]
+
+[project]
+name = "unstructured-data-intelligence"
+version = "1.0.0"
+description = "Multi-modal unstructured data intelligence system with local LLM integration"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{ name = "UDIS Team" }]
+
+dependencies = [
+    "fastapi>=0.104.0",
+    "uvicorn[standard]>=0.24.0",
+    "pydantic>=2.5.0",
+    "pydantic-settings>=2.1.0",
+    "httpx>=0.25.0",
+    "python-multipart>=0.0.6",
+    "aiofiles>=23.2.0",
+    "Pillow>=10.1.0",
+    "python-docx>=1.1.0",
+    "pypdf>=3.17.0",
+    "openpyxl>=3.1.0",
+    "python-pptx>=0.6.23",
+    "pytesseract>=0.3.10",
+    "spacy>=3.7.0",
+    "nltk>=3.8.0",
+    "sentence-transformers>=2.2.0",
+    "chromadb>=0.4.0",
+    "numpy>=1.24.0",
+    "scikit-learn>=1.3.0",
+    "pandas>=2.1.0",
+    "loguru>=0.7.0",
+    "click>=8.1.0",
+    "rich>=13.6.0",
+    "python-magic>=0.4.27",
+    "pyyaml>=6.0",
+    "lxml>=4.9.0",
+    "beautifulsoup4>=4.12.0",
+    "openai-whisper>=20231117",
+    "librosa>=0.10.0",
+    "soundfile>=0.12.0",
+    "opencv-python>=4.8.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-asyncio>=0.23.0",
+    "pytest-cov>=4.1.0",
+    "ruff>=0.1.0",
+    "mypy>=1.7.0",
+]
+
+[project.scripts]
+udis = "udis.cli.main:main"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]

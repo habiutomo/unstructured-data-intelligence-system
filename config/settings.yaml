@@ -1,0 +1,51 @@
+app:
+  name: "Unstructured Data Intelligence System"
+  version: "1.0.0"
+  debug: false
+  host: "0.0.0.0"
+  port: 8000
+
+storage:
+  upload_dir: "./data/uploads"
+  processed_dir: "./data/processed"
+  chroma_dir: "./data/chroma"
+  temp_dir: "./data/temp"
+
+llm:
+  provider: "ollama"
+  base_url: "http://localhost:11434"
+  model: "llama3.1"
+  embedding_model: "nomic-embed-text"
+  temperature: 0.3
+  max_tokens: 4096
+  timeout: 120
+
+ocr:
+  engine: "tesseract"
+  languages: ["eng", "ind"]
+  tesseract_cmd: null
+
+audio:
+  whisper_model: "base"
+  language: "en"
+  chunk_length: 30
+
+search:
+  vector_store: "chromadb"
+  collection_name: "documents"
+  top_k: 10
+  similarity_threshold: 0.5
+
+processing:
+  max_file_size_mb: 100
+  supported_text_formats: [".txt", ".md", ".csv", ".json", ".xml", ".html"]
+  supported_doc_formats: [".pdf", ".docx", ".pptx", ".xlsx"]
+  supported_image_formats: [".jpg", ".jpeg", ".png", ".bmp", ".tiff", ".webp"]
+  supported_audio_formats: [".mp3", ".wav", ".flac", ".ogg", ".m4a"]
+  supported_video_formats: [".mp4", ".avi", ".mov", ".mkv", ".webm"]
+
+logging:
+  level: "INFO"
+  format: "{time:YYYY-MM-DD HH:mm:ss} | {level:<8} | {name}:{function}:{line} - {message}"
+  rotation: "10 MB"
+  retention: "30 days"
